@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioClass Pro: La Gran Clasificación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="header-tools">
+            <span class="badge" id="badgeDisplay">Nivel: Observador</span>
+            <span id="slideIndicator">1 / 8</span>
+        </div>
+    </header>
+
+    <main id="app-viewport">
+        <!-- Slide 1: Portada Creativa -->
+        <section class="slide active" id="slide-1">
+            <div class="hero-box">
+                <span class="tag">Ciencias Naturales • 7° Grado</span>
+                <h1>El Árbol de la Vida</h1>
+                <p>¿Cómo organizan los científicos millones de seres vivos? Prepárate para convertirte en Taxónomo.</p>
+                <button class="btn-primary" onclick="nextSlide()">Comenzar Expedición</button>
+            </div>
+        </section>
+
+        <!-- Slide 2: Definición de Clasificación -->
+        <section class="slide" id="slide-2">
+            <h2>¿Qué es la Clasificación Biológica?</h2>
+            <div class="content-split">
+                <div class="text-block">
+                    <p>Es el proceso mediante el cual los científicos agrupan a los seres vivos basándose en sus <strong>características comunes</strong> y su <strong>historia evolutiva</strong>.</p>
+                    <p>La ciencia que se encarga de esto es la <strong>Taxonomía</strong>.</p>
+                </div>
+                <div class="visual-placeholder" aria-label="Imagen de diversidad biológica">🌿🦁🍄</div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Los Dominios (Teoría Profunda) -->
+        <section class="slide" id="slide-3">
+            <h2>El Nivel Superior: Los 3 Dominios</h2>
+            <p>Antes de los reinos, la vida se divide en tres grandes linajes:</p>
+            <div class="grid-3">
+                <article class="card">
+                    <h3>Archaea</h3>
+                    <p>Organismos procariotas antiguos que viven en ambientes extremos (volcanes, salinas).</p>
+                </article>
+                <article class="card">
+                    <h3>Bacteria</h3>
+                    <p>Procariotas comunes en todo el planeta. Ejemplo: <em>Lactobacillus</em>.</p>
+                </article>
+                <article class="card">
+                    <h3>Eukarya</h3>
+                    <p>Seres con células complejas (Núcleo). Incluye animales, plantas, hongos y protistas.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Slide 4-7: Enciclopedia de los 5 Reinos (Ejemplos e Imágenes) -->
+        <section class="slide" id="slide-4">
+            <h2>Reino Monera (Las Bacterias)</h2>
+            <div class="info-layout">
+                <div class="image-box">🧫</div>
+                <div class="desc-box">
+                    <ul>
+                        <li><strong>Célula:</strong> Procariota (Sin núcleo).</li>
+                        <li><strong>Organización:</strong> Unicelular.</li>
+                        <li><strong>Nutrición:</strong> Autótrofa o Heterótrofa.</li>
+                        <li><strong>Ejemplo:</strong> <em>Escherichia coli</em> (vive en nuestro intestino).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-5">
+            <h2>Reino Plantae (El Pulmón del Mundo)</h2>
+            <div class="info-layout">
+                <div class="image-box">🌲</div>
+                <div class="desc-box">
+                    <ul>
+                        <li><strong>Célula:</strong> Eucariota vegetal (Con pared celular).</li>
+                        <li><strong>Organización:</strong> Pluricelular.</li>
+                        <li><strong>Nutrición:</strong> Autótrofa (Fotosíntesis).</li>
+                        <li><strong>Ejemplo:</strong> Helechos, Pinos y Orquídeas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Dinámica Lúdica de Clasificación -->
+        <section class="slide" id="slide-8">
+            <h2>Misión: El Clasificador Real</h2>
+            <p>Arrastra el organismo al cofre que describe su característica:</p>
+            <div class="game-container">
+                <div class="chests">
+                    <div class="chest" data-type="procariota" ondrop="drop(event)" ondragover="allowDrop(event)">Procariotas</div>
+                    <div class="chest" data-type="fotosintesis" ondrop="drop(event)" ondragover="allowDrop(event)">Fotosíntesis</div>
+                </div>
+                <div class="specimens">
+                    <div class="organism" draggable="true" id="org1" data-target="procariota" ondragstart="drag(event)">Bacteria</div>
+                    <div class="organism" draggable="true" id="org2" data-target="fotosintesis" ondragstart="drag(event)">Musgo</div>
+                </div>
+            </div>
+            <p id="gameMessage" class="feedback-msg"></p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <button id="prevBtn" class="nav-btn" onclick="prevSlide()" disabled>Anterior</button>
+        <button id="nextBtn" class="nav-btn" onclick="nextSlide()">Siguiente</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
